@@ -5,6 +5,12 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // CORS sozlamasi
+  app.enableCors({
+    origin: 'http://localhost:3001', // frontend manzili
+    credentials: true,
+  });
+
   const config = new DocumentBuilder()
     .setTitle('Shopping Market API')
     .setDescription('API documentation')

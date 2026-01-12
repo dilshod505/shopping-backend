@@ -8,18 +8,35 @@ export class ProductService {
     {
       id: 1,
       name: 'Max',
-      price: '1,889',
-      img: 'https://photo_1',
-      discount: '990',
+      price: 1889,
+      color: 'black',
+      size: '42',
+      discount: 990,
+      count: 5,
+      image: 'https://photo_1',
+    },
+    {
+      id: 2,
+      name: 'Max',
+      price: 1889,
+      color: 'black',
+      size: '42',
+      discount: 990,
+      count: 5,
+      image: 'https://photo_1',
     },
   ];
 
+  private id = 2;
+
   create(createProductDto: CreateProductDto) {
-    return 'This action adds a new product';
+    const newProduct = { id: this.id++, ...createProductDto };
+    this.products.push(newProduct);
+    return newProduct;
   }
 
   findAll() {
-    return this.products;
+    return this.products; // array faqat data sifatida
   }
 
   findOne(id: number) {
@@ -27,10 +44,17 @@ export class ProductService {
   }
 
   update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+    const index = this.products.findIndex((p) => p.id === id);
+    if (index === -1) return null;
+
+    this.products[index] = { ...this.products[index], ...updateProductDto };
+    return this.products[index];
   }
 
   remove(id: number) {
-    return `This action removes a #${id} product`;
+    const index = this.products.findIndex((p) => p.id === id);
+    if (index === -1) return null;
+
+    return this.products.splice(index, 1)[0];
   }
 }
